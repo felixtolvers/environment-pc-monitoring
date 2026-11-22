@@ -104,7 +104,7 @@ Systemet utvecklas stegvis i C/C++:
 3. **Fas 3 (Nätverk & PC-data):** Koppla upp mot Wi-Fi, hämta väderdata och ta emot CPU/GPU-temperaturer från datorn samt aktivera webbgränssnittet.
 
 ### Loggbok: Problem och lösningar
-* *Problem 1 (Exempel - Kontaktstuds i knapp):* Systemet var vaket för länge
+* *Problem 1:* Systemet var vaket för länge
   * *Lösning:* Reglerade det fysiska reläet på PIR-sensorn
 
 ### Dokumentation av rigg
