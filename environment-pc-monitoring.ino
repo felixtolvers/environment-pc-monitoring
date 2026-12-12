@@ -12,9 +12,14 @@ const uint8_t KPinDht = 13; // För temperatur och fuktighetsmätaren
 const uint8_t KPinButton = 5; // För knappen 
 
 // Wifi config
-const char* ssid = "...";
-const char* password = "...";
+const char* ssid = "Felix";
+const char* password = "Dillisar1337";
 const int udpPort = 4210;
+
+WiFiUDP udp;
+char incomingPacket[255]; 
+String cpuValue = "0";
+String gpuValue = "0";
 
 #define PIR_WAKE_PIN GPIO_NUM_4 // För PIR
 
@@ -60,6 +65,8 @@ void setup() {
     Serial.print(WiFi.localIP());
 
     dht.begin(); // Starta dht11
+
+    udp.begin(udpPort); // Starta UDP-lyssnaren
 
     Wire.begin(KPinI2cSda, KPinI2cScl);
 
@@ -127,10 +134,39 @@ void loop() {switch (currentState) {
           }
         }
         else if (displayPage == 1) {
-          lcd.setCursor(0, 0);
-          lcd.print("IP-adress:");
-          lcd.setCursor(0, 1);
-          lcd.print(WiFi.localIP());
+
+          int packetSize = udp.parsePacket();
+          if (packetSize) {
+            int len = udp.read(incomingPacket, 255);
+            if (len > 0) {
+              incomingPacket[len] = 0;
+            }
+
+            String data = String(incomingPacket);
+            int commaIndex = data.indexOf(',');
+
+            if (commaIndex > 0) {
+              // Isolera siffrorna
+              cpuValue = data.substring(2, commaIndex);
+              gpuValue = data.substring(commaIndex + 3);
+
+              lcd.setCursor(0, 0);
+              lcd.print("CPU-temp: ");
+              lcd.print(cpuValue);
+              lcd.print((char)223); // Symbol för grader
+              lcd.print("C   ");
+
+              lcd.setCursor(0, 1);
+              lcd.print("GPU-temp: ");
+              lcd.print(gpuValue);
+              lcd.print((char)223); // Symbol för grader
+              lcd.print("C   ");
+            }
+          } else {
+            lcd.clear();
+            lcd.setCursor(0, 0);
+            lcd.print("Ingen data...");
+          }
         }
       }
 
