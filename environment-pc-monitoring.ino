@@ -9,8 +9,8 @@
 #include <ArduinoJson.h>
 
 // Output pins
-const uint8_t KPinI2cSda = 11;  // För LCD
-const uint8_t KPinI2cScl = 12;  // För LCD
+const uint8_t KPinI2cSda = 8;  // För LCD
+const uint8_t KPinI2cScl = 9;  // För LCD
 const uint8_t KPinDht = 13;     // För temperatur och fuktighetsmätaren
 const uint8_t KPinButton = 5;   // För knappen 
 
